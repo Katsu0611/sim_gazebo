@@ -352,42 +352,39 @@ void HuNavPlugin::Reset()
 
 bool HuNavPluginPrivate::InitializeRobot()
 {
-  RCLCPP_INFO(rosnode->get_logger(), "Initializing robot...");
   robotModel = world->ModelByName(robotName);
   if (!robotModel)
   {
-    RCLCPP_ERROR(rosnode->get_logger(), "Robot model %s not found (yet)!!!!", robotName.c_str());
+    RCLCPP_DEBUG(rosnode->get_logger(), "Robot model %s not found yet, waiting...", robotName.c_str());
     return false;
   }
-  else
-  {
-    RCLCPP_INFO(rosnode->get_logger(), "Robot %s detected, initializing params...", robotName.c_str());
-    // Initialize robot agent
-    ignition::math::Vector3d pos = robotModel->WorldPose().Pos();
-    ignition::math::Vector3d rpy = robotModel->WorldPose().Rot().Euler();
-    robotAgent.id = robotModel->GetId();
-    robotAgent.type = hunav_msgs::msg::Agent::ROBOT;
-    robotAgent.behavior.type = hunav_msgs::msg::AgentBehavior::BEH_REGULAR;
-    robotAgent.behavior.state = hunav_msgs::msg::AgentBehavior::BEH_NO_ACTIVE;
-    robotAgent.name = robotName;
-    robotAgent.group_id = -1;
-    robotAgent.radius = 0.35;
-    robotAgent.position.position.x = pos.X();
-    robotAgent.position.position.y = pos.Y();
-    tf2::Quaternion myQuaternion;
-    myQuaternion.setRPY(0, 0, rpy.Z());
-    robotAgent.position.orientation = tf2::toMsg(myQuaternion);
-    robotAgent.yaw = rpy.Z();
-    ignition::math::Vector3d linvel = robotModel->WorldLinearVel();
-    robotAgent.velocity.linear.x = linvel.X();
-    robotAgent.velocity.linear.y = linvel.Y();
-    robotAgent.linear_vel = linvel.Length();
-    ignition::math::Vector3d angvel = robotModel->WorldAngularVel();
-    robotAgent.velocity.angular.z = angvel.Z();
-    robotAgent.angular_vel = angvel.Z();
-    init_robotAgent = robotAgent;
-    return true;
-  }
+
+  RCLCPP_INFO(rosnode->get_logger(), "Robot %s detected, initializing params...", robotName.c_str());
+  // Initialize robot agent
+  ignition::math::Vector3d pos = robotModel->WorldPose().Pos();
+  ignition::math::Vector3d rpy = robotModel->WorldPose().Rot().Euler();
+  robotAgent.id = robotModel->GetId();
+  robotAgent.type = hunav_msgs::msg::Agent::ROBOT;
+  robotAgent.behavior.type = hunav_msgs::msg::AgentBehavior::BEH_REGULAR;
+  robotAgent.behavior.state = hunav_msgs::msg::AgentBehavior::BEH_NO_ACTIVE;
+  robotAgent.name = robotName;
+  robotAgent.group_id = -1;
+  robotAgent.radius = 0.35;
+  robotAgent.position.position.x = pos.X();
+  robotAgent.position.position.y = pos.Y();
+  tf2::Quaternion myQuaternion;
+  myQuaternion.setRPY(0, 0, rpy.Z());
+  robotAgent.position.orientation = tf2::toMsg(myQuaternion);
+  robotAgent.yaw = rpy.Z();
+  ignition::math::Vector3d linvel = robotModel->WorldLinearVel();
+  robotAgent.velocity.linear.x = linvel.X();
+  robotAgent.velocity.linear.y = linvel.Y();
+  robotAgent.linear_vel = linvel.Length();
+  ignition::math::Vector3d angvel = robotModel->WorldAngularVel();
+  robotAgent.velocity.angular.z = angvel.Z();
+  robotAgent.angular_vel = angvel.Z();
+  init_robotAgent = robotAgent;
+  return true;
 }
 
 void HuNavPluginPrivate::InitializeAgents()
@@ -444,6 +441,7 @@ void HuNavPluginPrivate::InitializeAgents()
       auto entity_ang_vel = gazebo_ros::Convert<ignition::math::Vector3d>(agent.velocity.angular);
       actorPose.Pos().X(agent.position.position.x);
       actorPose.Pos().Y(agent.position.position.y);
+      actorPose.Pos().Z(agent.position.position.z);
       actorPose.Rot() = ignition::math::Quaterniond(1.5707, 0, yaw);
       model->SetWorldPose(actorPose);
       if (useCollision)
@@ -777,7 +775,7 @@ bool HuNavPluginPrivate::GetRobot()
   {
     if (!InitializeRobot())
     {
-      RCLCPP_ERROR(rosnode->get_logger(), "Robot model %s not found!!!!", robotName.c_str());
+      RCLCPP_DEBUG(rosnode->get_logger(), "Robot model %s not found yet, waiting...", robotName.c_str());
       return false;
     }
     return true;
@@ -1190,7 +1188,9 @@ void HuNavPluginPrivate::OnUpdate(const gazebo::common::UpdateInfo& _info)
   // Call the service
   auto result = rosSrvClient->async_send_request(request);
   // Wait for the result.
-  std::chrono::duration<int, std::milli> ms(150);
+  // Increase wait to allow `hunav_agent_manager` to compute and respond.
+  // 150ms was too short on some systems; use 500ms for more reliability.
+  std::chrono::duration<int, std::milli> ms(500);
   // RCLCPP_INFO(rosnode->get_logger(), "Waiting for service result...");
   //  This provokes a lock here so we can not use it
   //  if (rclcpp::spin_until_future_complete(rosnode, result, ms) ==

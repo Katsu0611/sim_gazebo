@@ -1,0 +1,172 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <world name="default">
+
+    <physics type="ode">
+      <max_step_size>0.01</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>100</real_time_update_rate>
+    </physics>
+
+    <gui>
+      <camera name="user_camera">
+        <pose>0 -20 12.0 0 0.523 1.5707</pose>
+      </camera>
+    </gui>
+
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <model name='shop_01'>
+      <pose>-12 12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_02'>
+      <pose>-6 12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_03'>
+      <pose>0 12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_04'>
+      <pose>6 12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_05'>
+      <pose>12 12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+
+    <model name='shop_06'>
+      <pose>-12 6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_07'>
+      <pose>-6 6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_08'>
+      <pose>0 6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_09'>
+      <pose>6 6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_10'>
+      <pose>12 6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+
+    <model name='shop_11'>
+      <pose>-12 0 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_12'>
+      <pose>-6 0 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    
+    <model name='shop_13'>
+      <pose>6 0 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_14'>
+      <pose>12 0 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+
+    <model name='shop_15'>
+      <pose>-12 -6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_16'>
+      <pose>-6 -6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_17'>
+      <pose>0 -6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_18'>
+      <pose>6 -6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_19'>
+      <pose>12 -6 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+
+    <model name='shop_20'>
+      <pose>-12 -12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_21'>
+      <pose>-6 -12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_22'>
+      <pose>0 -12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/Grey</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_23'>
+      <pose>6 -12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+    <model name='shop_24'>
+      <pose>12 -12 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><collision name='c'><geometry><box><size>4 4 10</size></box></geometry></collision><visual name='v'><geometry><box><size>4 4 10</size></box></geometry><material><script><name>Gazebo/White</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual></link>
+    </model>
+
+    <model name='outer_wall_N'>
+      <pose>0 16 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><visual name='v'><geometry><box><size>34 0.5 10</size></box></geometry><material><script><name>Gazebo/Bricks</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual><collision name='c'><geometry><box><size>34 0.5 10</size></box></geometry></collision></link>
+    </model>
+    <model name='outer_wall_S'>
+      <pose>0 -16 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><visual name='v'><geometry><box><size>34 0.5 10</size></box></geometry><material><script><name>Gazebo/Bricks</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual><collision name='c'><geometry><box><size>34 0.5 10</size></box></geometry></collision></link>
+    </model>
+    <model name='outer_wall_E'>
+      <pose>16 0 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><visual name='v'><geometry><box><size>0.5 34 10</size></box></geometry><material><script><name>Gazebo/Bricks</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual><collision name='c'><geometry><box><size>0.5 34 10</size></box></geometry></collision></link>
+    </model>
+    <model name='outer_wall_W'>
+      <pose>-16 0 5 0 0 0</pose>
+      <static>1</static>
+      <link name='link'><visual name='v'><geometry><box><size>0.5 34 10</size></box></geometry><material><script><name>Gazebo/Bricks</name><uri>file://media/materials/scripts/gazebo.material</uri></script></material></visual><collision name='c'><geometry><box><size>0.5 34 10</size></box></geometry></collision></link>
+    </model>
+
+  </world>
+</sdf>
